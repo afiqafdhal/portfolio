@@ -4679,3 +4679,331 @@ select {
     height: 245px !important;
   }
 }
+
+/* ======================================================
+   REUSABLE PROJECT IMAGE GALLERY
+   ====================================================== */
+
+.portfolio .project-modal.has-gallery {
+  width: min(100%, 1060px);
+  max-height: 94vh;
+}
+
+.portfolio .project-gallery {
+  background: #fff;
+  padding: 20px 25px 0;
+}
+
+.portfolio .gallery-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid #e1e3e8;
+  background: #eef1f5;
+}
+
+.portfolio .gallery-main-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+}
+
+.portfolio .gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #101827c9;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.portfolio .gallery-arrow:hover {
+  background: #101827;
+}
+
+.portfolio .gallery-prev {
+  left: 12px;
+}
+
+.portfolio .gallery-next {
+  right: 12px;
+}
+
+.portfolio .gallery-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+}
+
+.portfolio .gallery-caption strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.portfolio .gallery-caption p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #777d86;
+  margin: 5px 0 0;
+}
+
+.portfolio .gallery-caption > span {
+  font-size: 11px;
+  color: #777d86;
+  white-space: nowrap;
+}
+
+.portfolio .gallery-thumbnails {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 3px 3px 15px;
+  border-bottom: 1px solid #e5e5e8;
+}
+
+.portfolio .gallery-thumbnail {
+  flex: 0 0 138px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid #dddfe5;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.portfolio .gallery-thumbnail:hover,
+.portfolio .gallery-thumbnail.active {
+  opacity: 1;
+}
+
+.portfolio .gallery-thumbnail.active {
+  outline: 2px solid #776489;
+  outline-offset: 1px;
+}
+
+.portfolio .gallery-thumbnail img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #eef1f5;
+  display: block;
+  border-radius: 3px;
+}
+
+.portfolio .gallery-thumbnail span {
+  display: block;
+  padding: 7px 3px 3px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.portfolio .gallery-unavailable {
+  padding: 60px 20px;
+  text-align: center;
+  color: #777;
+}
+
+@media (max-width: 600px) {
+  .portfolio .project-gallery {
+    padding: 12px 12px 0;
+  }
+
+  .portfolio .gallery-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 22px;
+  }
+
+  .portfolio .gallery-thumbnail {
+    flex-basis: 110px;
+  }
+
+  .portfolio .project-modal.has-gallery {
+    max-height: 94vh;
+  }
+}
+
+/* UNIFIED PROJECT COVER BACKGROUND */
+
+.portfolio .editorial-project-visual,
+.portfolio .editorial-project-visual.blue,
+.portfolio .editorial-project-visual.violet,
+.portfolio .editorial-project-visual.green,
+.portfolio .editorial-project-visual .concept-preview {
+  background: #F2F3F5;
+}
+
+
+/* FINAL MINIMAL PROJECT DETAILS */
+
+.portfolio .project-modal,
+.portfolio .project-modal.has-gallery {
+  width: min(100%, 960px);
+  max-height: 92vh;
+}
+
+.portfolio .modal-visual {
+  display: none;
+}
+
+
+/* FINAL MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .portfolio .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio .editorial-project-card {
+    min-width: 0;
+  }
+
+  .portfolio .editorial-project-visual {
+    height: auto;
+    min-height: 220px;
+    aspect-ratio: auto;
+  }
+
+  .portfolio .concept-preview {
+    height: auto;
+    min-height: 220px;
+    padding: 18px;
+    box-sizing: border-box;
+  }
+
+  .portfolio .concept-window {
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .portfolio .concept-window-body {
+    overflow: visible;
+  }
+
+  .portfolio .concept-list-row {
+    min-width: 0;
+  }
+
+  .portfolio .concept-list-row span {
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio .modal-backdrop {
+    padding: 10px;
+  }
+
+  .portfolio .project-modal,
+  .portfolio .project-modal.has-gallery {
+    width: 100%;
+    max-height: 92dvh;
+  }
+
+  .portfolio .modal-body {
+    padding: 22px;
+  }
+
+  .portfolio .modal-body h2 {
+    overflow-wrap: anywhere;
+    font-size: clamp(24px, 6vw, 32px);
+  }
+
+  .portfolio .project-meta {
+    flex-wrap: wrap;
+  }
+
+  .portfolio .editorial-project-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .portfolio .technology-row {
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* COMPACT PROJECT CARDS */
+
+.portfolio .editorial-project-meta.compact-meta {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.portfolio .editorial-project-meta.compact-meta span {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 10px;
+  font-weight: 500;
+  color: #777b82;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.portfolio .ownership-separator {
+  opacity: 0.6;
+}
+
+.portfolio .editorial-project-footer {
+  border: none;
+  padding-top: 0;
+  margin-top: 12px;
+  gap: 10px;
+}
+
+.portfolio .editorial-project-info {
+  padding-bottom: 0;
+}
+
+.portfolio .editorial-project-info p {
+  margin-bottom: 0;
+  min-height: 0;
+}
+
+.portfolio .editorial-project-card {
+  padding-bottom: 0;
+  min-height: 0;
+}
+
+.portfolio .project-grid {
+  row-gap: 32px;
+}
+
+@media (max-width: 600px) {
+  .portfolio .project-grid {
+    row-gap: 26px;
+  }
+
+  .portfolio .editorial-project-meta.compact-meta {
+    gap: 4px;
+  }
+
+  .portfolio .editorial-project-meta.compact-meta span {
+    font-size: 9px;
+  }
+
+  .portfolio .editorial-project-footer {
+    margin-top: 10px;
+  }
+}

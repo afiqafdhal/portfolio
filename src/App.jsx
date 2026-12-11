@@ -73,7 +73,55 @@ const organizationLogos = {
 const projects = [
   {
     id: 1,
+    title: "SUGIHARA System Monitor",
+    ownership: "Individual Project",
+    group: "Industrial Projects",
+    category: "Industrial Projects",
+    type: "Industrial IoT & IT Infrastructure",
+    status: "Production Deployed",
+    year: "2026",
+    featured: true,
+    subtitle: "Enterprise Network Operations Centre",
+    description:
+      "Centralized monitoring platform for 17 infrastructure devices and 16 application endpoints, featuring intelligent incident management, historical analytics and enterprise NOC visualization.",
+    challenge:
+      "Distributed industrial infrastructure requires centralized operational visibility, reliable incident detection and reduced repetitive notifications.",
+    contribution:
+      "Designed, developed and deployed a full-stack monitoring platform with agentless SSH collection, persistent incident management, threshold hysteresis, automatic recovery confirmation, audible notifications and responsive TV monitoring. Historical replay reduced metric notifications from 967 to 40 (95.86%), with all 24 automated incident tests passing.",
+    technologies: [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Linux",
+      "Express",
+      "Raspberry Pi",
+      "SSH",
+      "Uptime Kuma",
+      "Recharts",
+      "REST APIs",
+      "Cloudflare Tunnel",
+      "Git",
+    ],
+    image: null,
+    gallery: [
+      {
+        src: "/projects/system-monitor/tv-dashboard.png",
+        title: "NOC TV Dashboard",
+        caption: "Centralized infrastructure monitoring and intelligent incident visualization."
+      },
+    ],
+    accent: "blue",
+    workflow: [
+      "Infrastructure monitoring",
+      "Application availability",
+      "Intelligent incident management",
+      "Enterprise NOC dashboard",
+    ],
+  },
+  {
+    id: 2,
     title: "OEE Monitoring & Smart Checksheet",
+    ownership: "Team Project",
     group: "Industrial Projects",
     category: "Industrial Projects",
     type: "Industrial IoT",
@@ -95,7 +143,7 @@ const projects = [
       "InfluxDB",
       "Grafana",
     ],
-    image: "/projects/production-monitoring.png",
+    image: null,
     accent: "blue",
     workflow: [
       "Machine status",
@@ -105,8 +153,9 @@ const projects = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     title: "UHF RFID Stock & Roll Monitoring",
+    ownership: "Team Project",
     group: "Industrial Projects",
     category: "Industrial Projects",
     type: "RFID & Industrial IoT",
@@ -133,7 +182,7 @@ const projects = [
       "TCP/IP",
       "Git",
     ],
-    image: "/projects/rfid-rollflow.png",
+    image: null,
     accent: "violet",
     workflow: [
       "RFID tag identification",
@@ -142,10 +191,11 @@ const projects = [
       "Real-time tracking dashboard",
     ],
   },
-  
+
 {
-  id: 3,
+  id: 4,
   title: "AI-Based Fruit Ripeness Detection",
+    ownership: "Individual Project",
   group: "UiTM Projects",
   category: "UiTM Projects",
   type: "Final Year Project",
@@ -166,7 +216,7 @@ const projects = [
     "Raspberry Pi",
     "Computer Vision",
   ],
-  image: "/projects/fruit-ripeness.png",
+  image: null,
   accent: "violet",
   workflow: [
     "Camera inference",
@@ -176,7 +226,7 @@ const projects = [
   ],
 },
 
-   
+
 ];
 
 const categories = [
@@ -609,7 +659,7 @@ function InteractiveLanyard() {
           transform-origin: 50% 0;
           touch-action: manipulation;
           -webkit-tap-highlight-color: transparent;
-        
+
  animation: lanyardEntrance 2.2s ease-out both;}
 
         .portfolio .final-lanyard-strap {
@@ -769,7 +819,7 @@ function InteractiveLanyard() {
           border-radius: 50%;
         }
 
-        
+
 /* INITIAL DROP WHEN WEBSITE OPENS */
 
 @keyframes lanyardEntrance {
@@ -946,23 +996,20 @@ function ProjectCard({ project, onOpen }) {
       </button>
 
       <div className="editorial-project-info">
-        <div className="editorial-project-meta">
+        <div className="editorial-project-meta compact-meta">
           <span>{project.type.toUpperCase()}</span>
-          <span>{project.status}</span>
+          <span className="ownership-separator">·</span>
+          <span>{project.ownership}</span>
         </div>
 
         <h3>{project.title}</h3>
         <p>{project.description}</p>
 
-        <div className="editorial-technology-list">
-          {project.technologies.slice(0, 4).map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
-        </div>
+
 
         <div className="editorial-project-footer">
           <span>
-            {project.group} · {project.year}
+            {project.year}
           </span>
           <button
             type="button"
@@ -979,6 +1026,87 @@ function ProjectCard({ project, onOpen }) {
 // ======================================================
 // PROJECT DETAILS POPUP
 // ======================================================
+
+function ProjectGallery({ images, accent }) {
+  const [active, setActive] = useState(0);
+  const current = images[active] || images[0];
+
+  function navigate(direction) {
+    setActive((previous) =>
+      (previous + direction + images.length) % images.length
+    );
+  }
+
+  return (
+    <div className="project-gallery">
+      <div className={`gallery-stage ${accent || ""}`}>
+        <SafeImage
+          key={current.src}
+          src={current.src}
+          alt={current.title}
+          className="gallery-main-image"
+          fallback={
+            <div className="gallery-unavailable">
+              Image unavailable
+            </div>
+          }
+        />
+
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              className="gallery-arrow gallery-prev"
+              onClick={() => navigate(-1)}
+              aria-label="Previous image"
+            >
+              &#8249;
+            </button>
+            <button
+              type="button"
+              className="gallery-arrow gallery-next"
+              onClick={() => navigate(1)}
+              aria-label="Next image"
+            >
+              &#8250;
+            </button>
+          </>
+        )}
+      </div>
+
+      <div className="gallery-caption">
+        <div>
+          <strong>{current.title}</strong>
+          <p>{current.caption}</p>
+        </div>
+        <span>{active + 1} / {images.length}</span>
+      </div>
+
+      {images.length > 1 && (
+        <div className="gallery-thumbnails">
+          {images.map((item, index) => (
+            <button
+              key={item.src}
+              type="button"
+              className={`gallery-thumbnail ${
+                active === index ? "active" : ""
+              }`}
+              onClick={() => setActive(index)}
+              aria-pressed={active === index}
+            >
+              <SafeImage
+                src={item.src}
+                alt={item.title}
+                fallback={<span>Preview unavailable</span>}
+              />
+              <span>{item.title}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function ProjectDetails({ project, onClose }) {
   useEffect(() => {
@@ -1007,7 +1135,7 @@ function ProjectDetails({ project, onClose }) {
       onMouseDown={onClose}
     >
       <section
-        className="project-modal"
+        className={`project-modal ${project.gallery?.length ? "has-gallery" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-detail-title"
@@ -1023,7 +1151,14 @@ function ProjectDetails({ project, onClose }) {
           </button>
         </div>
 
-        <div className={`modal-visual ${project.accent}`}>
+        {project.gallery?.length ? (
+          <ProjectGallery
+            key={project.id}
+            images={project.gallery}
+            accent={project.accent}
+          />
+        ) : (
+<div className={`modal-visual ${project.accent}`}>
           <SafeImage
             src={project.image}
             alt={project.title}
@@ -1035,9 +1170,12 @@ function ProjectDetails({ project, onClose }) {
           />
         </div>
 
+
+        )}
+
         <div className="modal-body">
           <div className="project-meta">
-            <span>{project.group}</span>
+            <span>{project.group}</span><span>{project.ownership}</span>
             <span>{project.year}</span>
             <span>{project.status}</span>
           </div>
@@ -1069,10 +1207,7 @@ function ProjectDetails({ project, onClose }) {
             </div>
           </div>
 
-          <p className="modal-disclaimer">
-            Additional photographs, architecture diagrams and
-            verified project results can be added later.
-          </p>
+
         </div>
       </section>
     </div>
@@ -1302,7 +1437,7 @@ export default function App() {
 
         <section id="home" className="hero container">
           <div className="hero-copy">
-           
+
 
             <h1>
               {profile.firstName}
@@ -1478,11 +1613,11 @@ export default function App() {
             ))}
           </div>
 
-        
 
-         
 
-          
+
+
+
 
           {groupedProjects.length === 0 ? (
             <div className="empty-results">
